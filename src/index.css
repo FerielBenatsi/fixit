@@ -1,0 +1,5 @@
+@import "tailwindcss";
+.custom-backdrop {
+    backdrop-filter: blur(8px); /* Applique un flou à l'arrière-plan */
+    -webkit-backdrop-filter: blur(8px); /* Pour Safari */
+  }
