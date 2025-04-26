@@ -4,6 +4,7 @@ import ArtisanCard2 from '../components/artisancard2';
 import ArtisanProfile from '../components/Modals/Profil';
 import john from '../assets/What are the benefits of hiring a local electrician_.jpg';
 import travail from '../assets/Agence de Nantes-Nord à La Chapelle sur Erdre - Optimisez le coût et le délai de vos travaux.jpg'
+import { useSearchParams } from 'react-router-dom';
 
 // Données complètes des artisans
 const artisans = [
@@ -387,12 +388,20 @@ const categories = [...new Set(artisans.flatMap((a) => a.domains))];
 
 export default function ArtisansPage() {
 
+  const [searchParams] = useSearchParams();
 
   // États pour les filtres
-  const [selectedRegions, setSelectedRegions] = useState([]);
-  const [selectedCategories, setSelectedCategories] = useState([]);
-  const [minRating, setMinRating] = useState(0);
-
+  const [selectedRegions, setSelectedRegions] = useState(
+    searchParams.get('region') ? [searchParams.get('region')] : []
+  );
+  
+  const [selectedCategories, setSelectedCategories] = useState(
+    searchParams.get('category') ? [searchParams.get('category')] : []
+  );
+  
+  const [minRating, setMinRating] = useState(
+    Number(searchParams.get('note')) || 0
+  );
 
 
   // Fonctions pour gérer les changements de filtres
@@ -414,11 +423,14 @@ export default function ArtisansPage() {
 
   // Filtrer les artisans selon les critères sélectionnés
   const filteredArtisans = artisans.filter((artisan) => {
-    const matchesRegion = selectedRegions.length === 0 || selectedRegions.includes(artisan.location);
-    const matchesCategory =
-      selectedCategories.length === 0 ||
-      artisan.domains.some((domain) => selectedCategories.includes(domain));
+    const matchesRegion = selectedRegions.length === 0 || 
+      selectedRegions.includes(artisan.location);
+      
+    const matchesCategory = selectedCategories.length === 0 || 
+      artisan.domains.some(domain => selectedCategories.includes(domain));
+      
     const matchesRating = artisan.note >= minRating;
+    
     return matchesRegion && matchesCategory && matchesRating;
   });
 

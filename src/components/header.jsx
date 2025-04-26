@@ -1,5 +1,6 @@
 import React from 'react'
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Navbar from './navbar'
 import hdr from '../assets/header.svg'
 import { Search, ChevronDown } from "lucide-react";
@@ -9,33 +10,43 @@ function Header() {
   const [region, setRegion] = useState("");
   const [note, setNote] = useState("");
 
+
+  const navigate = useNavigate();
+ 
   const handleSearch = () => {
-    console.log({ category, region, note });
+    const params = new URLSearchParams();
+    if (category) params.append('category', category);
+    if (region) params.append('region', region);
+    if (note) params.append('note', note);
+    navigate(`/artisans?${params.toString()}`);
   };
 
-  const options = {
-    categories: [
-      { value: "", label: "Catégorie" },
-      { value: "plumber", label: "Plombier" },
-      { value: "electrician", label: "Électricien" },
-      { value: "carpenter", label: "Menuisier" },
-      { value: "painter", label: "Peintre" }
-    ],
-    regions: [
-      { value: "", label: "Région" },
-      { value: "paris", label: "Paris" },
-      { value: "lyon", label: "Lyon" },
-      { value: "marseille", label: "Marseille" },
-      { value: "bordeaux", label: "Bordeaux" }
-    ],
-    notes: [
-      { value: "", label: "Note minimale" },
-      { value: "5", label: "5 étoiles" },
-      { value: "4", label: "4+ étoiles" },
-      { value: "3", label: "3+ étoiles" },
-      { value: "all", label: "Toutes notes" }
-    ]
-  };
+
+ 
+const options = {
+  categories: [
+    { value: "", label: "Catégorie" },
+    { value: "Chauffage", label: "Chauffage" },
+    { value: "Plomberie", label: "Plombier" },
+    { value: "Peinture", label: "Peintre" }
+  ],
+  regions: [
+    { value: "", label: "Région" },
+    { value: "Bejaia, Algerie", label: "Bejaia" },
+    { value: "Oran, Algerie", label: "Oran" },
+    { value: "Alger, Algerie", label: "Alger" },
+    { value: "Tizi Ouzou, Algerie", label: "Tizi Ouzou" },
+    { value: "Constantine, Algerie", label: "Constantine" },
+    { value: "Annaba, Algerie", label: "Annaba" },
+    { value: "Tlemcen, Algerie", label: "Tlemcen" }
+  ],
+  notes: [
+    { value: "", label: "Note minimale" },
+    { value: "5", label: "5 étoiles" },
+    { value: "4", label: "4+ étoiles" },
+    { value: "3", label: "3+ étoiles" },
+  ]
+};
 
   return (
 

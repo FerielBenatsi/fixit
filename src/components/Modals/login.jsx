@@ -39,10 +39,10 @@ function Login({ isOpen, onClose }) {
             <div className={`relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl transform transition-all duration-300 ${
                 isOpen ? "scale-100 opacity-100" : "scale-95 opacity-0"
             }`}>
-                {/* Bouton X - correction du z-index */}
+                
                 <button
                     onClick={(e) => {
-                        e.stopPropagation(); // Empêche la propagation au backdrop
+                        e.stopPropagation(); 
                         onClose();
                     }}
                     className="absolute right-4 top-4 z-10 rounded-full p-1 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700"

@@ -3,3 +3,48 @@
     backdrop-filter: blur(8px); /* Applique un flou à l'arrière-plan */
     -webkit-backdrop-filter: blur(8px); /* Pour Safari */
   }
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    border-right: 1px solid #e5e7eb;
+    background-color: white;
+  }
+  
+  .sidebar-header {
+    padding: 1rem 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+  }
+  
+  .sidebar-menu {
+    padding: 0.5rem 0;
+  }
+  
+  .sidebar-menu-item {
+    margin: 0.25rem 0;
+  }
+  
+  .sidebar-menu-button {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    width: 100%;
+    color: #4b5563;
+    transition: all 0.2s;
+  }
+  
+  .sidebar-menu-button:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+  }
+  
+  .sidebar-footer {
+    padding: 1rem 0;
+    border-top: 1px solid #e5e7eb;
+  }
